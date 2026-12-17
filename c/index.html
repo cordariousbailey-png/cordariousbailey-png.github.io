@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>You got called out · Strip Night: Drag Racing</title>
+<meta name="description" content="A grudge callout in Strip Night: Drag Racing. Race their exact run, free on Google Play.">
+<meta property="og:title" content="You got called out on Strip Night">
+<meta property="og:description" content="Race their exact quarter-mile run. Free on Google Play.">
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px;
+    background: radial-gradient(120% 80% at 50% 0%, #2b1857 0%, #10113f 45%, #04051a 100%); color: #f5f0ff;
+    font: 600 16px/1.5 ui-monospace, Menlo, Consolas, monospace; text-align: center; }
+  .card { width: min(460px, 100%); padding: 26px 22px; border-radius: 18px; background: rgba(12, 8, 30, .88);
+    border: 1px solid #ff4fa3; box-shadow: 0 0 40px rgba(255, 79, 163, .35); }
+  h1 { margin: 0; font: italic 900 46px/1 Impact, "Arial Narrow", sans-serif; letter-spacing: .02em; color: #ffe0f0;
+    text-shadow: 0 0 18px #ff4fa3; }
+  .sub { margin: 4px 0 18px; letter-spacing: .5em; font-size: 12px; color: #35d6ff; }
+  .who { font-size: 18px; color: #ffd66e; }
+  .et { margin: 6px 0 2px; font: italic 900 54px/1 Impact, "Arial Narrow", sans-serif; color: #7dffb0; text-shadow: 0 0 16px rgba(125, 255, 176, .6); }
+  .car { color: #b9a8ff; font-size: 14px; }
+  .code { margin: 18px 0 6px; font-size: 13px; color: #b9a8ff; }
+  .code b { display: block; font-size: 38px; letter-spacing: .25em; color: #ffd24a; text-shadow: 0 0 14px rgba(255, 210, 74, .5); }
+  a.btn { display: block; margin: 12px 0 0; padding: 15px; border-radius: 12px; text-decoration: none; font: 800 17px/1.2 system-ui, sans-serif;
+    letter-spacing: .04em; text-transform: uppercase; color: #fff; background: linear-gradient(180deg, #ff4fa3, #c8257a); }
+  a.btn.alt { background: linear-gradient(180deg, #243a9a, #0d1650); border: 1px solid #5b6fe0; }
+  .how { margin-top: 18px; font-size: 13px; color: #a99fc8; }
+</style>
+</head>
+<body>
+<main class="card">
+  <h1>STRIP NIGHT</h1>
+  <div class="sub">DRAG RACING</div>
+  <div class="who" id="who">You got called out.</div>
+  <div class="et" id="et" hidden></div>
+  <div class="car" id="car"></div>
+  <div class="code" id="codeBox" hidden>Callout code<b id="code"></b></div>
+  <a class="btn" id="open" href="#">Race them in the app</a>
+  <a class="btn alt" id="get" href="https://play.google.com/store/apps/details?id=com.midnightgrudge.stripnight">Get Strip Night free</a>
+  <p class="how" id="how">Don't have it yet? Install it free, pick a racer name, then go to Race › Online and enter the callout code.</p>
+</main>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search), ABC = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  var code = (q.get('c') || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  if (code.length !== 6 || code.split('').some(function (ch) { return ABC.indexOf(ch) < 0; })) code = '';
+  var name = (q.get('n') || '').replace(/[^A-Za-z0-9 _-]/g, '').slice(0, 16);
+  var t = parseFloat(q.get('t')), car = (q.get('car') || '').slice(0, 40);
+  var play = 'https://play.google.com/store/apps/details?id=com.midnightgrudge.stripnight';
+  if (name) document.getElementById('who').textContent = name + ' called you out.';
+  if (isFinite(t) && t > 3 && t < 40) { var e = document.getElementById('et'); e.textContent = t.toFixed(3) + ' s'; e.hidden = false; }
+  if (car) document.getElementById('car').textContent = 'in a ' + car;
+  var open = document.getElementById('open');
+  if (code) {
+    document.getElementById('code').textContent = code; document.getElementById('codeBox').hidden = false;
+    var android = /Android/i.test(navigator.userAgent);
+    open.href = android
+      ? 'intent://callout/' + code + '#Intent;scheme=stripnight;package=com.midnightgrudge.stripnight;S.browser_fallback_url=' + encodeURIComponent(play) + ';end'
+      : 'stripnight://callout/' + code;
+    document.getElementById('get').href = play + '&referrer=' + encodeURIComponent('utm_source=callout&utm_medium=link&utm_campaign=callout');
+  } else {
+    open.style.display = "none";
+    document.getElementById('how').textContent = 'Strip Night is a free pixel-art drag racing game. Race real players\u2019 runs, build your car and settle grudges.';
+  }
+})();
+</script>
+</body>
+</html>
